@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                    radial-gradient(
+                            circle at top left,
+                            #172554,
+                            transparent 35%
+                    ),
+                    radial-gradient(
+                            circle at bottom right,
+                            #0f172a,
+                            transparent 40%
+                    ),
+                    #020617;
+
+            color: #e5e7eb;
+
+            min-height: 100vh;
+        }
+
+
+        /* ==========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background:
+                    rgba(2, 6, 23, 0.92);
+
+            border-bottom:
+                    1px solid #1e293b;
+
+            backdrop-filter: blur(12px);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            color: white;
+        }
+
+
+        .logo span {
+
+            color: #38bdf8;
+        }
+
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+
+        .user-info {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        .logout {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1e293b;
+
+            border: 1px solid #334155;
+
+            padding: 9px 16px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+
+        .logout:hover {
+
+            background: #334155;
+
+            border-color: #475569;
+        }
+
+
+        /* ==========================
+           CONTAINER
+        ========================== */
+
+        .container {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 50px 25px;
+        }
+
+
+        /* ==========================
+           WELCOME
+        ========================== */
+
+        .welcome {
+
+            margin-bottom: 35px;
+        }
+
+
+        .welcome h1 {
+
+            font-size: 36px;
+
+            color: white;
+
+            margin-bottom: 10px;
+        }
+
+
+        .welcome h1 span {
+
+            color: #38bdf8;
+        }
+
+
+        .welcome p {
+
+            color: #94a3b8;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==========================
+           STAT CARDS
+        ========================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .stat-card {
+
+            background:
+                    rgba(15, 23, 42, 0.9);
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            transition: 0.3s;
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                    translateY(-3px);
+
+            border-color:
+                    #334155;
+        }
+
+
+        .stat-icon {
+
+            font-size: 24px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .stat-title {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            margin-bottom: 8px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .stat-value {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+        }
+
+
+        .blue {
+            color: #38bdf8;
+        }
+
+
+        .red {
+            color: #f87171;
+        }
+
+
+        .green {
+            color: #4ade80;
+        }
+
+
+        .yellow {
+            color: #fbbf24;
+        }
+
+
+        /* ==========================
+           MAIN GRID
+        ========================== */
+
+        .main-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr;
+
+            gap: 20px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .panel {
+
+            background:
+                    rgba(15, 23, 42, 0.9);
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 16px;
+
+            padding: 25px;
+        }
+
+
+        .panel-title {
+
+            color: white;
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .panel-description {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 22px;
+        }
+
+
+        /* ==========================
+           ANALYZER BOX
+        ========================== */
+
+        .analyzer-box {
+
+            background: #020617;
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 12px;
+
+            padding: 28px;
+
+            text-align: center;
+        }
+
+
+        .analyzer-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .analyzer-box h3 {
+
+            color: white;
+
+            margin-bottom: 10px;
+
+            font-size: 18px;
+        }
+
+
+        .analyzer-box p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 20px;
+        }
+
+
+        .analyze-button {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            #0284c7,
+                            #2563eb
+                    );
+
+            padding: 12px 25px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .analyze-button:hover {
+
+            transform:
+                    translateY(-2px);
+
+            box-shadow:
+                    0 10px 25px
+                    rgba(37,99,235,0.35);
+        }
+
+
+        /* ==========================
+           SYSTEM STATUS
+        ========================== */
+
+        .status-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            background: #020617;
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 10px;
+
+            padding: 14px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .status-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #052e16;
+
+            color: #4ade80;
+
+            font-size: 18px;
+        }
+
+
+        .status-text h4 {
+
+            color: white;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .status-text p {
+
+            color: #4ade80;
+
+            font-size: 12px;
+        }
+
+
+        /* ==========================
+           RECENT ANALYSIS
+        ========================== */
+
+        .recent-panel {
+
+            margin-bottom: 20px;
+        }
+
+
+        .history-item {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 15px;
+
+            background: #020617;
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .history-left {
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        .history-email {
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            margin-bottom: 5px;
+        }
+
+
+        .history-date {
+
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+
+        .history-result {
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            white-space: nowrap;
+        }
+
+
+        .phishing {
+
+            color: #f87171;
+
+            background: #450a0a;
+
+            border: 1px solid #7f1d1d;
+        }
+
+
+        .legitimate {
+
+            color: #4ade80;
+
+            background: #052e16;
+
+            border: 1px solid #166534;
+        }
+
+
+        .details-link {
+
+            color: #38bdf8;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            white-space: nowrap;
+        }
+
+
+        .details-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .no-history {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #64748b;
+
+            background: #020617;
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================
+           FEATURES
+        ========================== */
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .feature {
+
+            background:
+                    rgba(15,23,42,0.9);
+
+            border:
+                    1px solid #1e293b;
+
+            border-radius: 14px;
+
+            padding: 20px;
+        }
+
+
+        .feature-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .feature h3 {
+
+            color: white;
+
+            font-size: 15px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .feature p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            text-align: center;
+
+            border-top:
+                    1px solid #1e293b;
+
+            padding: 30px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+            margin-top: 30px;
+        }
+
+
+        /* ==========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width: 900px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .main-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .features {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .user-info {
+
+                display: none;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .welcome h1 {
+
+                font-size: 28px;
+            }
+
+
+            .container {
+
+                padding:
+                        35px 15px;
+            }
+
+
+            .history-item {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<nav class="navbar">
+
+
+    <div class="logo">
+
+        🛡️ Phish<span>Guard</span> AI
+
+    </div>
+
+
+    <div class="nav-right">
+
+
+        <div class="user-info">
+
+            👤
+
+            {{ session.get("user_name", "User") }}
+
+        </div>
+
+
+        <a
+                href="{{ url_for('logout') }}"
+                class="logout"
+        >
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================
+     MAIN
+===================================== -->
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+
+            Welcome,
+
+            <span>
+                {{ session.get("user_name", "User") }}
+            </span>
+
+            👋
+
+        </h1>
+
+
+        <p>
+
+            Analyze suspicious emails and protect
+            yourself from phishing attacks using
+            PhishGuard AI.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================
+         STATISTICS
+    ====================================== -->
+
+    <div class="stats">
+
+
+        <!-- TOTAL -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📊
+            </div>
+
+            <div class="stat-title">
+                Total Analyses
+            </div>
+
+            <div class="stat-value blue">
+                {{ total }}
+            </div>
+
+        </div>
+
+
+
+        <!-- PHISHING -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ⚠️
+            </div>
+
+            <div class="stat-title">
+                Phishing Detected
+            </div>
+
+            <div class="stat-value red">
+                {{ phishing }}
+            </div>
+
+        </div>
+
+
+
+        <!-- LEGITIMATE -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <div class="stat-title">
+                Legitimate
+            </div>
+
+            <div class="stat-value green">
+                {{ legitimate }}
+            </div>
+
+        </div>
+
+
+
+        <!-- HIGH RISK -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🔴
+            </div>
+
+            <div class="stat-title">
+                High Risk
+            </div>
+
+            <div class="stat-value yellow">
+                {{ high_risk }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         MAIN GRID
+    ====================================== -->
+
+    <div class="main-grid">
+
+
+        <!-- ANALYZER -->
+
+        <div class="panel">
+
+
+            <h2 class="panel-title">
+
+                🔍 Email Security Analyzer
+
+            </h2>
+
+
+            <p class="panel-description">
+
+                Analyze an email using Machine Learning,
+                suspicious indicator detection and
+                URL security analysis.
+
+            </p>
+
+
+            <div class="analyzer-box">
+
+
+                <div class="analyzer-icon">
+                    📩
+                </div>
+
+
+                <h3>
+
+                    Ready to Analyze
+
+                </h3>
+
+
+                <p>
+
+                    Paste an email and let PhishGuard AI
+                    determine whether it is legitimate
+                    or potentially phishing.
+
+                </p>
+
+
+                <!-- IMPORTANT:
+                     Your app.py analyzer endpoint is
+                     /analyze, NOT /home
+                -->
+
+                <a
+                        href="{{ url_for('analyze') }}"
+                        class="analyze-button"
+                >
+
+                    🔍 Start Email Analysis
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="panel">
+
+
+            <h2 class="panel-title">
+
+                ⚡ System Status
+
+            </h2>
+
+
+            <p class="panel-description">
+
+                Current status of security components.
+
+            </p>
+
+
+
+            <div class="status-item">
+
+
+                <div class="status-icon">
+                    ✓
+                </div>
+
+
+                <div class="status-text">
+
+                    <h4>
+                        AI Detection Engine
+                    </h4>
+
+                    <p>
+                        Online
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="status-item">
+
+
+                <div class="status-icon">
+                    ✓
+                </div>
+
+
+                <div class="status-text">
+
+                    <h4>
+                        ML Model
+                    </h4>
+
+                    <p>
+                        Ready
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="status-item">
+
+
+                <div class="status-icon">
+                    ✓
+                </div>
+
+
+                <div class="status-text">
+
+                    <h4>
+                        URL Scanner
+                    </h4>
+
+                    <p>
+                        Active
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         RECENT ANALYSES
+    ====================================== -->
+
+    <div class="panel recent-panel">
+
+
+        <h2 class="panel-title">
+
+            🕒 Recent Analyses
+
+        </h2>
+
+
+        <p class="panel-description">
+
+            Your five most recent email security analyses.
+
+        </p>
+
+
+        {% if recent %}
+
+
+        {% for item in recent %}
+
+
+        <div class="history-item">
+
+
+            <div class="history-left">
+
+
+                <div class="history-email">
+
+                    {{ item["email_text"] }}
+
+                </div>
+
+
+                <div class="history-date">
+
+                    {{ item["created_at"] }}
+
+                </div>
+
+            </div>
+
+
+
+            {% if item["prediction"] == "PHISHING" %}
+
+            <div class="history-result phishing">
+
+                ⚠️ PHISHING
+
+            </div>
+
+            {% else %}
+
+            <div class="history-result legitimate">
+
+                ✅ LEGITIMATE
+
+            </div>
+
+            {% endif %}
+
+
+
+            <a
+                    href="{{ url_for(
+                            'analysis_details',
+                            analysis_id=item['id']
+                        ) }}"
+                    class="details-link"
+            >
+
+                View Details →
+
+            </a>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+        {% else %}
+
+
+        <div class="no-history">
+
+            📭
+
+            <br><br>
+
+            No email analyses yet.
+
+            <br>
+
+            Start your first analysis to see
+            your history here.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+    <div class="features">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🤖
+            </div>
+
+
+            <h3>
+                Machine Learning
+            </h3>
+
+
+            <p>
+
+                Uses TF-IDF and Logistic Regression
+                to classify email content.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🔎
+            </div>
+
+
+            <h3>
+                Threat Detection
+            </h3>
+
+
+            <p>
+
+                Detects suspicious language,
+                credential requests and
+                payment-related wording.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🔗
+            </div>
+
+
+            <h3>
+                URL Security
+            </h3>
+
+
+            <p>
+
+                Checks URLs for suspicious
+                patterns and risky characteristics.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <strong>
+        PhishGuard AI
+    </strong>
+
+    • AI Powered Email Security
+
+    <br>
+
+    Python • Flask • Scikit-learn • TF-IDF • SQLite
+
+    <br>
+
+    Educational Cybersecurity Project
+
+</footer>
+
+
+</body>
+
+</html>

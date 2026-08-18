@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>History | PhishGuard AI</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 40px;
+
+            font-family: Arial, sans-serif;
+
+            background: #020617;
+
+            color: #e5e7eb;
+
+        }
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+        }
+
+        a {
+
+            color: #38bdf8;
+
+            text-decoration: none;
+
+        }
+
+        .card {
+
+            margin-top: 20px;
+
+            padding: 22px;
+
+            background: #0f172a;
+
+            border: 1px solid #1e293b;
+
+            border-radius: 15px;
+
+            overflow-x: auto;
+
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+        th,
+        td {
+
+            padding: 14px;
+
+            border-bottom:
+                    1px solid #1e293b;
+
+            text-align: left;
+
+        }
+
+        th {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+        }
+
+        .phishing {
+
+            color: #f87171;
+
+            font-weight: bold;
+
+        }
+
+        .legitimate {
+
+            color: #4ade80;
+
+            font-weight: bold;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('dashboard') }}">
+
+        ← Dashboard
+
+    </a>
+
+
+    <div class="card">
+
+        <h1>
+
+            📜 Analysis History
+
+        </h1>
+
+
+        {% if analyses %}
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Result</th>
+
+                <th>Confidence</th>
+
+                <th>Risk Score</th>
+
+                <th>Risk</th>
+
+                <th>Date</th>
+
+                <th></th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for item in analyses %}
+
+            <tr>
+
+                <td>
+
+                    {% if item["prediction"] == "PHISHING" %}
+
+                    <span class="phishing">
+
+                                ⚠️ PHISHING
+
+                            </span>
+
+                    {% else %}
+
+                    <span class="legitimate">
+
+                                ✅ LEGITIMATE
+
+                            </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    {{ item["confidence"] }}%
+
+                </td>
+
+
+                <td>
+
+                    {{ item["risk_score"] }}/100
+
+                </td>
+
+
+                <td>
+
+                    {{ item["risk_level"] }}
+
+                </td>
+
+
+                <td>
+
+                    {{ item["created_at"] }}
+
+                </td>
+
+
+                <td>
+
+                    <a href="{{ url_for(
+                            'analysis_details',
+                            analysis_id=item['id']
+                        ) }}">
+
+                        View Details
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>
+
+            No analysis history available.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

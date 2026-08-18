@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 dataset/
 *.iml
+phishing_guard.db

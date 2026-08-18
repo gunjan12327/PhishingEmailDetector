@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analysis Details | PhishGuard AI</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 40px;
+
+            font-family: Arial, sans-serif;
+
+            background: #020617;
+
+            color: #e5e7eb;
+
+        }
+
+        .container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+        }
+
+        a {
+
+            color: #38bdf8;
+
+            text-decoration: none;
+
+        }
+
+        .card {
+
+            margin-top: 20px;
+
+            padding: 25px;
+
+            background: #0f172a;
+
+            border: 1px solid #1e293b;
+
+            border-radius: 15px;
+
+        }
+
+        .email {
+
+            margin-top: 15px;
+
+            padding: 18px;
+
+            background: #020617;
+
+            border-radius: 10px;
+
+            white-space: pre-wrap;
+
+            line-height: 1.6;
+
+            max-height: 450px;
+
+            overflow-y: auto;
+
+        }
+
+        .phishing {
+
+            color: #f87171;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+        }
+
+        .legitimate {
+
+            color: #4ade80;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+        }
+
+        li {
+
+            margin: 10px 0;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('history') }}">
+
+        ← Back to History
+
+    </a>
+
+
+    <div class="card">
+
+        <h1>
+
+            🔎 Analysis Details
+
+        </h1>
+
+
+        {% if analysis["prediction"] == "PHISHING" %}
+
+        <div class="phishing">
+
+            ⚠️ PHISHING
+
+        </div>
+
+        {% else %}
+
+        <div class="legitimate">
+
+            ✅ LEGITIMATE
+
+        </div>
+
+        {% endif %}
+
+
+        <p>
+
+            <strong>Confidence:</strong>
+
+            {{ analysis["confidence"] }}%
+
+        </p>
+
+
+        <p>
+
+            <strong>Risk Score:</strong>
+
+            {{ analysis["risk_score"] }}/100
+
+        </p>
+
+
+        <p>
+
+            <strong>Risk Level:</strong>
+
+            {{ analysis["risk_level"] }}
+
+        </p>
+
+
+        <p>
+
+            <strong>Analyzed:</strong>
+
+            {{ analysis["created_at"] }}
+
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+
+            📩 Original Email
+
+        </h2>
+
+
+        <div class="email">
+
+            {{ analysis["email_text"] }}
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+
+            🔎 Suspicious Indicators
+
+        </h2>
+
+
+        {% if indicators %}
+
+        <ul>
+
+            {% for indicator in indicators %}
+
+            <li>
+
+                ⚠️ {{ indicator }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+
+            ✅ No suspicious indicators detected.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+
+            🔗 URL Analysis
+
+        </h2>
+
+
+        {% if url_analysis %}
+
+        {% for item in url_analysis %}
+
+        <div style="margin-bottom:20px;">
+
+            <strong>
+
+                {{ item["url"] }}
+
+            </strong>
+
+            <p>
+
+                Risk:
+                <strong>
+
+                    {{ item["risk"] }}
+
+                </strong>
+
+            </p>
+
+
+            {% if item["reasons"] %}
+
+            <ul>
+
+                {% for reason in item["reasons"] %}
+
+                <li>
+
+                    {{ reason }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>
+
+                ✅ No suspicious URL pattern detected.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <p>
+
+            No URLs detected.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
